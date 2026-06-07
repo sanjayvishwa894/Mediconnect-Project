@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediConnect | Personal Health Record System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #c2e9fb, #a1c4fd);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .navbar {
+      background-color: #ffffff !important;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .nav-link {
+      color: #0d6efd !important;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    footer {
+      background-color: #f8f9fa;
+    }
+
+    .footer-logo {
+      max-height: 60px;
+    }
+
+    .hero-text h1 {
+      color: #0d6efd;
+    }
+
+   
+    /* Ensure all cards are the same height */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Ensures card content is spaced properly */
+  height: 100%; /* Make card take full height of the parent col */
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-md-4 {
+  display: flex; /* Flex container for equal card heights */
+  flex: 1; /* Allow the cards to grow equally */
+}
+
+.card p {
+  flex-grow: 1; /* Ensure paragraphs inside card grow and fill space */
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#home">
+       
+        <strong>➕MediConnect</strong>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a href="#home" class="nav-link px-3">Home</a></li>
+          <li class="nav-item"><a href="#features" class="nav-link px-3">Features</a></li>
+          <li class="nav-item"><a href="#how-it-works" class="nav-link px-3">How It Works</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link px-3">Contact</a></li>
+        </ul>
+        <div class="d-flex ms-3">
+       
+          <a href="{% url 'admin_login' %}" class="btn btn-primary">Login</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="mt-5">
+
+    <!-- Hero Section -->
+    <section id="home" class="container section mt-5">
+      <div class="row justify-content-center align-items-center" style="height: 100vh;">
+        <div class="col-lg-6 text-center">
+          <h1 class="display-5 fw-bold text-primary">Your Lifetime Health Records, One Place.</h1>
+          <p class="lead mt-3">
+            MediConnect is your personal digital vault for prescriptions, diagnoses, and medical reports — secure, accessible, and shareable with family and doctors when needed.
+          </p>
+          <p class="lead mt-3">
+            MediConnect is a revolutionary platform designed to help you manage, store, and access all your medical records in one secure and organized space. From your first prescription to your latest check-up, every health record is easily accessible. Share your records with doctors, family, or caregivers as needed — all from your phone, tablet, or computer.
+          </p>
+          <p class="lead mt-3">
+            <b>Key Features:</b><br>
+            - Store and organize prescriptions, lab reports, and medical records<br>
+            - Share records securely with family and healthcare professionals<br>
+            - Track your health progress over time with advanced filters<br><br>
+            <b>Start your journey with MediConnect today! Your medical records, your way.</b>
+          </p>
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- Features Section -->
+    <section id="features" class="container section text-center">
+      <h2 class="mb-5 text-primary">Powerful Features for Lifelong Health</h2>
+      <div class="row g-4">
+        <div class="col-md-4 d-flex">
+          <div class="card p-4 w-100">
+            <h5>📝 Add & View Prescriptions</h5>
+            <p>Never forget a prescription again! Upload your prescription images or manually enter the details. Organize them by date, doctor’s name, and hospital, making it easy to find.</p>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex">
+          <div class="card p-4 w-100">
+            <h5>🔎 Smart Filters & Sorting</h5>
+            <p>Our intelligent filter system allows you to search your medical records by multiple criteria:
+              <br> Date: Find records based on specific dates or time intervals.
+              <br> Doctor’s Name: Sort records by the doctor’s name or specialty.
+              <br> Hospital Name: Easily locate records from different healthcare institutions.
+              <br> Diagnosis: Find records that mention specific diagnoses or treatments.
+              <br> Stay organized and quickly access the information you need!</p>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex">
+          <div class="card p-4 w-100">
+            <h5>👨‍👩‍👧‍👦 Family Connect</h5>
+            <p>MediConnect makes it easy to stay connected with your family’s health history. Send requests to your loved ones using their Aadhaar number to connect with their medical records. Once connected, you can view their prescriptions, medical reports, and more — with their approval. This feature helps you take better care of family members and stay informed about their health.</p>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex">
+          <div class="card p-4 w-100">
+            <h5>🖼️ Aadhaar OCR</h5>
+            <p>Simplify your account setup! Admins can upload Aadhaar card images, and the system will automatically extract the relevant details using Optical Character Recognition (OCR). This saves time and ensures your data is entered accurately. With the power of Tesseract OCR, your Aadhaar details are automatically retrieved, giving you quick and efficient registration.</p>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex">
+          <div class="card p-4 w-100">
+            <h5>🔐 Secure Login</h5>
+            <p>Keep your records secure with multi-layer protection:
+              <br> Aadhaar Number + Password: Login using your Aadhaar number and a secure password created during registration.
+              <br> DOB Verification: For extra security, your date of birth is required to complete the login process.
+              <br> Email OTP: Receive OTP verification on both your and your nominee’s email to ensure identity confirmation and prevent unauthorized access.</p>
+          </div>
+        </div>
+        <div class="col-md-4 d-flex">
+          <div class="card p-4 w-100">
+            <h5>📥Add/Remove Family Access</h5>
+            <p>Control who has access to your medical records. You can accept or reject requests from family members who wish to view your records. Once a connection is established, you can choose to share specific data, like prescriptions and doctor visit history. If you ever want to remove someone from your family network, simply delete their access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="container section text-center">
+      <h2 class="text-primary mb-5">How It Works</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h6>1. Sign Up</h6>
+          <p>Register using Aadhaar and DOB. Set password and confirm identity via dual OTP (you and your nominee).</p>
+        </div>
+        <div class="col-md-3">
+          <h6>2. Upload Records</h6>
+          <p>Upload prescriptions, scans, and documents. Add doctor's name, diagnosis, and hospital details for tracking.</p>
+        </div>
+        <div class="col-md-3">
+          <h6>3. Manage & Filter</h6>
+          <p>Use filters to find records fast — date, doctor, hospital, and more. Keep everything organized easily.</p>
+        </div>
+        <div class="col-md-3">
+          <h6>4. Family & Admin Access</h6>
+          <p>Connect with family. Admins can onboard patients using Aadhaar image upload + OCR for rapid setup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container section text-center">
+      <h2 class="text-primary mb-4">Contact Us</h2>
+      <p class="lead mb-2">Have questions, feedback, or need support?</p>
+      <p>Email: support@mediconnect.com</p>
+      <p>Phone: +91 86819 96776</p>
+      <p>Address: MediConnect HQ, India</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="container-fluid mt-auto border-top py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <p class="mb-0 text-muted">&copy; 2025 MediConnect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip Card Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Jost', sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            perspective: 1500px;
+        }
+        .card {
+            width: 350px;
+            height: 480px;
+            perspective: 1500px;
+        }
+        #chk {
+            display: none;
+        }
+        .content {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.75, 0, 0.85, 1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+        #chk:checked ~ .content {
+            transform: rotateY(180deg);
+        }
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 8px;
+            transform-style: preserve-3d;
+        }
+        .back {
+            transform: rotateY(180deg);
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            transform: translateZ(50px);
+        }
+        input {
+            width: 95%;
+            height: 40px;
+            margin: 10px 0;
+            padding: 10px;
+            border: none;
+            background: #f5f0f0;
+            border-radius: 4px;
+            outline: none;
+            transform: translateZ(50px);
+        }
+        button {
+            width: 95%;
+            padding: 10px;
+            background: red;
+            color: #fff;
+            font-size: 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transform: translateZ(50px);
+        }
+        label {
+            color: red;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transform: translateZ(50px);
+        }
+        #otpSection {
+            display: none;
+        }
+        .error-msg {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <input type="checkbox" id="chk" aria-hidden="true">
+        <div class="content">
+            <!-- Front Side: Login -->
+            <div class="front">
+                <h2>Log in</h2>
+                <form id="loginForm">
+                    {% csrf_token %}
+                    <input id="aadhaarNumber" name="aadhaar_number" type="text" placeholder="Aadhaar Number" required>
+                    <!-- Ensure that the date format is YYYY-MM-DD in the input -->
+                    <input id="dob" name="dob" type="date" placeholder="Date of Birth" required>
+                    <button id="loginButton" type="button">Login</button>
+                    <p id="errorMessage" class="error-msg"></p>
+                </form>
+
+                <!-- OTP Section -->
+                <div id="otpSection">
+                    <h2>Enter OTP</h2>
+                    <input id="otp" name="otp" type="text" placeholder="Enter OTP" required>
+                    <button id="verifyOtpButton" type="button">Verify OTP</button>
+                    <p id="otpMessage" class="error-msg"></p>
+                </div>
+
+                <label for="chk">Go to Admin</label>
+            </div>
+            
+            <!-- Back Side: Reset Password -->
+            <div class="back">
+                <h2>Admin</h2> 
+                <form method="POST">
+                    {% csrf_token %}
+                    <input name="username" type="text" placeholder="Username" required> 
+                    <input name="password" type="password" placeholder="Password" required> 
+                    <button type="submit">Login</button> 
+                </form>
+                <label for="chk">Back to login</label>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('loginButton').addEventListener('click', function () {
+        let aadhaarNumber = document.getElementById('aadhaarNumber').value;
+        let dob = document.getElementById('dob').value;
+        let csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+        let errorMessage = document.getElementById('errorMessage');
+
+        let formData = new FormData();
+        formData.append('aadhaar_number', aadhaarNumber);
+        formData.append('dob', dob);
+
+        fetch('/verify_user/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': csrfToken },
+            body: formData,
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message === 'OTP sent') {
+                alert('OTP has been sent to your email.');
+                document.getElementById('aadhaarNumber').style.display = 'none';
+                document.getElementById('dob').style.display = 'none';
+                document.getElementById('loginButton').style.display = 'none';
+                document.getElementById('otpSection').style.display = 'block';
+                errorMessage.textContent = ""; // Clear error message
+            } else {
+                errorMessage.textContent = data.error;
+            }
+        })
+        .catch(error => {
+            errorMessage.textContent = "An error occurred. Please try again.";
+        });
+    });
+
+    document.getElementById('verifyOtpButton').addEventListener('click', function () {
+        let otp = document.getElementById('otp').value;
+        let csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+        let otpMessage = document.getElementById('otpMessage');
+
+        let formData = new FormData();
+        formData.append('otp', otp);
+
+        fetch('/verify_otp/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': csrfToken },
+            body: formData,
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.redirect_url) {
+                window.location.href = data.redirect_url;
+            } else {
+                otpMessage.textContent = data.error;
+            }
+        })
+        .catch(error => {
+            otpMessage.textContent = "An error occurred. Please try again.";
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register Details</title>
+</head>
+<body>
+    <h2>Enter Your Details</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Aadhaar Number:</label>
+        <input type="text" name="aadhaar_number" value="{{ aadhaar_data.aadhaar_number }}" readonly><br>
+
+        <label>Enrollment Number:</label>
+        <input type="text" name="enrollment_number" value="{{ aadhaar_data.enrollment_number }}" readonly><br>
+
+        <label>Mobile Number:</label>
+        <input type="text" name="mobile_number" value="{{ aadhaar_data.mobile_number }}" readonly><br>
+
+        <label>Name:</label>
+        <input type="text" name="name" required><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required><br>
+
+        <label>Alternative Email:</label>  <!-- New field for alternative email -->
+        <input type="email" name="email2" required><br>
+
+        <label>Marital Status:</label>
+        <select name="marital_status" required>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+        </select><br>
+
+        <label>Address:</label>
+        <textarea name="address" required></textarea><br>
+
+        <label>Date of Birth:</label>
+        <input type="text" name="dob" value="{{ aadhaar_data.dob }}" readonly><br>  <!-- Display extracted DOB -->
+
+        <label>Upload Profile Image:</label>
+        <input type="file" name="profile_image" accept="image/*" required><br>
+
+        <label>Upload Aadhaar Image:</label>
+        <input type="file" name="aadhaar_image" accept="image/*" required><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>

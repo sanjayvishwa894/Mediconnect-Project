@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Member Profile</title>
+    <style>
+      /* Overall container style */
+      .family-member-card {
+        width: 300px;
+        margin: 20px auto;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .family-member-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Image styling */
+      .family-member-card img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid #f0f0f0;
+        margin-bottom: 15px;
+      }
+
+      /* Text styling */
+      .family-member-card p {
+        font-size: 14px;
+        color: #555;
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+
+      .family-member-card p strong {
+        color: #333;
+        font-weight: 600;
+      }
+
+      /* Button styling */
+      .family-member-card button {
+        background-color: #007bff;
+        color: #fff;
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .family-member-card button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="family-member-card">
+      <img src="{{ user.profile_image.url }}" alt="Profile Image">
+      <p><strong>Name:</strong> {{ user.name }}</p>
+      <p><strong>Mobile:</strong> {{ user.mobile_number }}</p>
+      <p><strong>Mobile:</strong> {{ user.email }}</p>
+      <form method="post" action="{% url 'send_connection_request' aadhaar_number=user.aadhaar_number %}">
+        {% csrf_token %}
+        <button type="submit">Connect</button>
+      </form>
+    </div>
+  </body>
+</html>

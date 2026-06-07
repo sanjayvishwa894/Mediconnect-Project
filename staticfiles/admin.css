@@ -1,0 +1,24 @@
+/* Example custom styles for Django Admin */
+.module {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.dashboard {
+    font-family: Arial, sans-serif;
+}
+
+.model-user {
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.button, .addlink {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+}
+
+.button:hover {
+    background-color: #45a049;
+}
